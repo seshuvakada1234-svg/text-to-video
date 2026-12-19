@@ -1,0 +1,7 @@
+*
+!*.py
+!*.md
+!*.js
+!requirements.txt
+!Model-hashes.txt
+!.gitignore
