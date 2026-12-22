@@ -1,3 +1,5 @@
 Read README.md before working. For exact copies run restore.py with the owner's local backup. Keep original files read-only. Never commit recordings, chat history, scripts, credentials, downloaded models or footage to a public repository. Do not print private narration text into logs shared outside the project.
 
 For new work, keep the script intact and use the verified M1 voice settings unless directed otherwise. Plan visuals against the actual speech and verify the financial labels. Use licensed assets, identify reconstructions and keep credits. Review storyboard beats every six seconds. Produce a preview before the full film. Do not silently replace missing files or claim untested compatibility. Keep separate outputs and verify them with FFprobe and full decoding.
+
+Use python create_video.py script.txt for new local reviews. Always verify with --verify and keep the complete render folder. For an identical copy use --replay. Never promise cross-system reproducibility from a seed. Run python test_repeat.py after setup when changing the pipeline. Do not silently publish private media or scripts.
