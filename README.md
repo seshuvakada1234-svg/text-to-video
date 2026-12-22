@@ -44,12 +44,9 @@ The offline integration test builds two fresh short films, compares all eight fi
 
 ## Docker
 
-Build locally while online. The image includes model files, so keep it private. The Python packages are locked. The Python base tag may change, so preserve the built image for future reuse. Docker execution has not been verified on the development host.
+[Docker setup for Windows, Linux and macOS](DOCKER.md) · [Automated Docker test](../../actions/workflows/docker.yml)
 
-    docker build -t how-it-works:local .
-    docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/data" how-it-works:local script.txt --out docker-review
-
-On Linux use a writable mounted directory. For reproducibility keep the image with docker save, your script, shot inputs, manifest and final outputs.
+The Dockerfile pins a Python base image by SHA-256. Build online and run offline. The image contains the voice model, so keep it private. Use verified replay for identical copies across machines. The same script produced different MP4 checksums between local and container environments even though repeated runs within each environment matched.
 
 ## Coding assistants
 

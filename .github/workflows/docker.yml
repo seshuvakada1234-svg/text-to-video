@@ -17,10 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - run: docker compose config --quiet
       - run: docker build -t how-it-works:local .
       - name: Two offline renders and recovery
         run: docker run --rm --network none --entrypoint python how-it-works:local /opt/studio/test_repeat.py --home /opt/runtime
+      - name: Verify the mounted Compose output
+        run: |
+          export STUDIO_UID=$(id -u) STUDIO_GID=$(id -g)
+          mkdir -p work
+          echo "The network connects two banks." > work/script.txt
+          docker compose run --rm studio
+          docker compose run --rm studio --verify review
+          docker compose run --rm studio --replay review --out copy.mp4
+          cmp work/review/movie.mp4 work/copy.mp4
