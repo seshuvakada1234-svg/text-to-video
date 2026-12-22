@@ -1,0 +1,26 @@
+name: Docker repeat test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/docker.yml
+      - compose.yaml
+      - '*.py'
+      - requirements.txt
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker compose config --quiet
+      - run: docker build -t how-it-works:local .
+      - name: Two offline renders and recovery
+        run: docker run --rm --network none --entrypoint python how-it-works:local /opt/studio/test_repeat.py --home /opt/runtime

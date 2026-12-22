@@ -1,0 +1,10 @@
+services:
+  studio:
+    build: .
+    image: how-it-works:local
+    platform: linux/amd64
+    network_mode: none
+    user: "${STUDIO_UID:-10001}:${STUDIO_GID:-10001}"
+    volumes:
+      - ./work:/data
+    command: ["script.txt", "--out", "review"]
