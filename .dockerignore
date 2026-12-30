@@ -10,3 +10,8 @@
 !score.py
 !restore.py
 !test_repeat.py
+
+!clean.py
+!fonts/
+!fonts/*.ttf
+!fonts/copyright

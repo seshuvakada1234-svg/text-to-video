@@ -14,3 +14,7 @@
 !.github/workflows/
 !.github/workflows/docker.yml
 work/
+
+!fonts/
+!fonts/*.ttf
+!fonts/copyright

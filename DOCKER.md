@@ -43,3 +43,11 @@ To retain the exact environment, save the built image and store it privately alo
     docker load -i how-it-works-local.tar
 
 Use docker load on the destination machine and skip rebuilding. Docker cannot ensure identical inference on every CPU. The verified replay command copies approved bytes without rerendering. A lost render cannot be recovered from its checksum alone.
+
+For a network that requires an additional trusted CA, use a full PEM trust bundle with BuildKit. This optional secret is mounted for setup only.
+
+    docker build --secret id=build_ca,src=/path/to/trusted-bundle.pem -t how-it-works:local .
+
+Default renders use Version 1 Clean Edition in 4K. For custom direction put board.json in work/shots and run the following after setup.
+
+    docker compose run --rm studio script.txt --shots shots --out directed

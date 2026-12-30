@@ -29,7 +29,7 @@ def check(home):
             streams = json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams",
                                                          "-of","json",copy]))["streams"]
             v,a = streams
-            if (v["width"],v["height"],v["avg_frame_rate"],a["sample_rate"]) != (1920,1080,"30/1","48000"):
+            if (v["width"],v["height"],v["avg_frame_rate"],a["sample_rate"]) != (3840,2160,"30/1","48000"):
                 raise ValueError("Stream mismatch")
             if abs(float(v["duration"])-float(a["duration"])) > .04:
                 raise ValueError("Audio duration mismatch")
